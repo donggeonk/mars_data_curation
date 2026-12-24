@@ -68,6 +68,26 @@ NASA's own figure label. NASA writes figure captions as discrete paragraphs
 image's filtered caption plus that sentence: the pair carries the page's context,
 and `figure_text` keeps the figure-only wording.
 
+## VQA benchmark (100 images, 365 questions)
+
+`benchmark/` holds the benchmark: `vqa_sample.jsonl` (one row per question: `question`, `question_type`,
+`choices`, `correct_choices`, `answer`, image path), `vqa_sample_choices.json` (candidate lists),
+`vqa_sample_labels.json` (per-image labels), `sample_media/` (the 100 Mastcam / Mastcam-Z / Pancam images)
+and `vqa_sample.html` (offline viewer, open in a browser).
+
+```bash
+.venv/bin/python review/vqa_eval.py --probe          # one question per model (access check)
+.venv/bin/python review/vqa_eval.py --models <name>  # image + question only, no caption; resumable
+.venv/bin/python review/vqa_score.py --judge         # scores -> review/vqa_eval/scores.json
+```
+
+Models and their API providers are listed in `MODELS` at the top of `review/vqa_eval.py`; add a line there
+to test another model. Keys are read from `.env`. Q1 is scored by accuracy, select-all questions by recall
+and F1, and the free-text Q6 by an LLM judge against the quoted NASA caption (`JUDGE_MODEL` in `vqa_score.py`).
+`review/build_vqa_sample.py --out benchmark` rebuilds the questions from `benchmark/sample.html` (the 100 sampled
+images with their scraped and VLM labels, written by `review/build_sample.py`) and the annotation files in
+`review/vqa_annotations/` and `review/vqa_q6/`.
+
 ## How the labels stay honest
 
 - **`description` is verbatim by construction.** The model returns paragraph

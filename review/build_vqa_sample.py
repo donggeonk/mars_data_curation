@@ -11,7 +11,7 @@ Line breaks inside every scraped / VLM text field are replaced by a space (sampl
 Writes <out>/vqa_sample.html, vqa_sample.jsonl (one row per question), vqa_sample_labels.json,
 vqa_sample_choices.json and vqa_sample.zip (those + sample_media/).
 
-  .venv/bin/python review/build_vqa_sample.py --out ~/Desktop/GT/PRL
+  .venv/bin/python review/build_vqa_sample.py --out benchmark
 """
 import argparse, collections, glob, json, pathlib, re, sys, zipfile
 

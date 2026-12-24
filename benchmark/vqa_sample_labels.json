@@ -1,0 +1,582 @@
+{
+ "PIA25672_figA": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA24745_fig2": {
+  "scheme_color": "enhanced",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA24745": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA17268": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": [
+   "cliff"
+  ]
+ },
+ "PIA17592_fig1": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA17944_fig1": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA07110": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA06852": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA16099_fig1": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA26366": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": [
+   "channel"
+  ]
+ },
+ "PIA06272": {
+  "scheme_color": "false",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA24803": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA24423_fig1": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA19036": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA25022_fig1": {
+  "scheme_color": "enhanced",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA06013": {
+  "scheme_color": "false",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA16054_fig1": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA20755": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA16686": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA24485": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA25917": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA25419": {
+  "scheme_color": "gray",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA18881": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA25660": {
+  "scheme_color": null,
+  "scheme_source": "unclear",
+  "context_only_terms": []
+ },
+ "PIA16550_fig1": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA09078": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA24979": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA25736_figB": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA03251": {
+  "scheme_color": "false",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA25737_figA": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA19109": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA25672": {
+  "scheme_color": "enhanced",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA26472": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA23346": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA20765": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA24832": {
+  "scheme_color": "enhanced",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA18415": {
+  "scheme_color": "anaglyph",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA05314": {
+  "scheme_color": "gray",
+  "scheme_source": "image+caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA05725": {
+  "scheme_color": "false",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA06777_fig1": {
+  "scheme_color": "false",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA16800": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA24484_fig2": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA22221": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater",
+   "slope"
+  ]
+ },
+ "PIA24662_fig1": {
+  "scheme_color": null,
+  "scheme_source": "unclear",
+  "context_only_terms": []
+ },
+ "PIA16452": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA03684": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater",
+   "plain"
+  ]
+ },
+ "PIA18592_fig1": {
+  "scheme_color": "gray",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA07020": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA23971": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA24581": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA04191": {
+  "scheme_color": "false",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA20853": {
+  "scheme_color": "anaglyph",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater",
+   "valley"
+  ]
+ },
+ "PIA25963": {
+  "scheme_color": null,
+  "scheme_source": "unclear",
+  "context_only_terms": [
+   "alluvial fan",
+   "crater"
+  ]
+ },
+ "PIA25911_figA": {
+  "scheme_color": "enhanced",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA25213": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA16568": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA21722": {
+  "scheme_color": "enhanced",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater",
+   "channel"
+  ]
+ },
+ "PIA24583": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA25733": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA24546": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA25656": {
+  "scheme_color": null,
+  "scheme_source": "unclear",
+  "context_only_terms": []
+ },
+ "PIA17360_fig1": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA13668": {
+  "scheme_color": "false",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA25736_figC": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA25970": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA24627_fig2": {
+  "scheme_color": "anaglyph",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA06018": {
+  "scheme_color": "gray",
+  "scheme_source": "image+caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA17364_fig1": {
+  "scheme_color": "false",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA16073": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA25288_fig3": {
+  "scheme_color": "anaglyph",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA16099": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA16762": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA25046": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA22072": {
+  "scheme_color": "enhanced",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater",
+   "dune",
+   "slope",
+   "valley",
+   "water alteration"
+  ]
+ },
+ "PIA24485_fig1": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA07402": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "impact"
+  ]
+ },
+ "PIA21256": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ },
+ "PIA24928": {
+  "scheme_color": "enhanced",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "delta",
+   "crater",
+   "fluvial",
+   "lacustrine"
+  ]
+ },
+ "PIA24547_fig1": {
+  "scheme_color": "anaglyph",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA05452": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA24804": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA05627": {
+  "scheme_color": "gray",
+  "scheme_source": "image+caption",
+  "context_only_terms": [
+   "layering"
+  ]
+ },
+ "PIA06045": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "valley"
+  ]
+ },
+ "PIA08776_fig1": {
+  "scheme_color": "gray",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA05290": {
+  "scheme_color": "false",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA16032": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": [
+   "crater"
+  ]
+ },
+ "PIA17766": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA26364": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA22210_fig1": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": [
+   "channel",
+   "dune",
+   "valley"
+  ]
+ },
+ "PIA24627": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA12972": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": [
+   "crater",
+   "impact"
+  ]
+ },
+ "PIA25736_figA": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA26248": {
+  "scheme_color": null,
+  "scheme_source": "unclear",
+  "context_only_terms": []
+ },
+ "PIA05837": {
+  "scheme_color": "gray",
+  "scheme_source": "image+caption",
+  "context_only_terms": []
+ },
+ "PIA07975": {
+  "scheme_color": "false",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA24590": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA05672": {
+  "scheme_color": "enhanced",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA07269": {
+  "scheme_color": "nature",
+  "scheme_source": "caption",
+  "context_only_terms": []
+ },
+ "PIA17481": {
+  "scheme_color": "nature",
+  "scheme_source": "image+caption",
+  "context_only_terms": [
+   "crater",
+   "plain"
+  ]
+ },
+ "PIA26014": {
+  "scheme_color": "nature",
+  "scheme_source": "caption:white-balanced",
+  "context_only_terms": []
+ }
+}

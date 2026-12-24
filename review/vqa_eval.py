@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BENCH = ROOT.parent                                  # vqa_sample.jsonl, vqa_sample_choices.json, sample_media/
+BENCH = ROOT / "benchmark"                           # vqa_sample.jsonl, vqa_sample_choices.json, sample_media/
 OUT = ROOT / "review" / "vqa_eval"
 load_dotenv(ROOT / ".env")
 Image.MAX_IMAGE_PIXELS = None

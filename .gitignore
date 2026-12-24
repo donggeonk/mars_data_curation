@@ -13,6 +13,7 @@ review/needs_review.html
 review/_from_box.txt
 review/vqa_eval/
 review/vqa_sample_v1/
+benchmark/*.zip
 
 # run logs
 *.log
