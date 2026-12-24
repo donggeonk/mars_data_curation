@@ -1,5 +1,24 @@
+# secrets and local environment
 .env
+/.venv
+__pycache__/
+.DS_Store
+.github/modernize/
+
+# data and generated outputs (dataset lives on Box / CEDAR)
 /data
 /data_llm
-/.venv
-/__pycache__
+review/media/
+review/needs_review.html
+review/_from_box.txt
+review/vqa_eval/
+review/vqa_sample_v1/
+
+# run logs
+*.log
+
+# notes and reports (not needed to rerun the pipeline)
+CLAUDE.md
+mars_vlm_action_plan.md
+verification_report*.md
+verification_verdicts*.tsv

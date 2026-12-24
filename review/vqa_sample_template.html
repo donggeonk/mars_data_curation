@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mars VQA sample</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#ddd;--acc:#0b57d0;--card:#f6f7f9;--key:#7a3e9d}
+@media(prefers-color-scheme:dark){:root{--bg:#141517;--fg:#e8e8e8;--mut:#9a9a9a;--line:#333;--acc:#8ab4f8;--card:#1e2022;--key:#c79bf0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,system-ui,sans-serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:2}
+header h1{font-size:16px;margin:0}header .sp{flex:1}header .meta{color:var(--mut);font-size:13px}
+button{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+main{max-width:1500px;margin:0 auto;padding:12px 16px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{vertical-align:top;padding:12px 8px;border-bottom:1px solid var(--line)}
+td.im{width:25%}td.im img{width:100%;border-radius:6px;background:#000;cursor:zoom-in}
+td.im .cap{font-size:12px;color:var(--mut);margin-top:4px}td.im .cap a{color:var(--acc)}
+td.vlm{width:22%}td.sc{width:13%}td.qa{width:40%}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:3px 10px;font-size:13px}.kv b{color:var(--key);font-weight:600;white-space:nowrap}
+.kv .desc{white-space:pre-wrap}.tag{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin:1px 3px 1px 0;font-size:12px}
+details{font-size:13px}summary{cursor:pointer;color:var(--acc);font-weight:600}
+details pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border-radius:6px;padding:8px;max-height:60vh;overflow:auto;font-size:11.5px;margin:6px 0 0}
+.qa .q{font-weight:600;margin-top:8px}.qa .q:first-child{margin-top:0}.qa .a{margin:1px 0 0 0}.qa .skip{color:var(--mut);font-style:italic}.qa s{color:var(--mut)}.src{font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 7px;color:var(--mut);margin-left:6px;white-space:nowrap;font-weight:400}.src.fb{border-color:#b26a00;color:#b26a00}.src.ai{border-color:var(--acc);color:var(--acc)}.new{background:var(--card);border:1px solid var(--acc);border-radius:4px;padding:0 6px;font-size:12px}.legend{font-size:12px;color:var(--mut);margin:0 0 8px}.legend summary{font-weight:400}.qa .ans{font-weight:600}.ch{margin:2px 0 0}.ch summary{font-weight:400;font-size:12px;color:var(--mut)}.ch div{margin-top:4px}.tag.ok{border-color:var(--acc);color:var(--acc);font-weight:600}.qa q{quotes:none;font-style:italic}.pill{font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 7px;color:var(--mut)}
+@media(max-width:900px){table,tbody,tr,td{display:block;width:100%!important}th{display:none}}
+</style></head><body>
+<header><h1>Mars VQA benchmark sample</h1><span class="meta" id="sum"></span><span class="sp"></span>
+<button id="prev">◀ Prev</button><span id="pos" class="meta"></span><button id="next">Next ▶</button></header>
+<main><p class="legend"><b>VQA column.</b> Questions 1 to 5 are multiple choice with fixed candidate lists; the correct choice(s) come from the VLM labels and are shown in bold, and the candidates open under each question. A term shown <s>struck through</s> is in the labels but not identifiable in the frame, so it is left out of the answer. <span class="src">skipped</span> = no supporting label, so no question is generated. <span class="src fb">fallback</span> = no process label. Question 6 is a geology question written per image; its answer is an <span class="src ai">exact quote</span> from the description. All answers are <i>pending</i> human review. <b>scheme_color</b> is a new label (nature / enhanced / false / black-white / gray / anaglyph / null). Line breaks have been removed from all text.</p><details class="legend"><summary>Image type candidates for question 1 (14)</summary><div id="types" style="margin:6px 0 10px"></div></details><table><thead><tr><th>image</th><th>VLM labels (<code>&lt;unit&gt;_VLM.json</code>)</th><th>scraped metadata (<code>&lt;unit&gt;.json</code>)</th><th>VQA questions and answers</th></tr></thead>
+<tbody id="rows"></tbody></table></main>
+<script>
+const D=/*DATA*/;const N=D.items.length,P=D.page,pages=Math.ceil(N/P);let p=0;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const groups={};D.items.forEach(i=>groups[i.group]=(groups[i.group]||0)+1);
+document.getElementById("sum").textContent=`${N} images · `+Object.entries(groups).map(([k,v])=>`${k} ${v}`).join(" · ")+` · ${P} per page`;
+const SRC={"caption":"named in caption","caption:white-balanced":"caption: white-balanced wording","image+caption":"from image + caption","unclear":"unclear from image and caption"};
+function scheme(it){return `<div class="kv" style="margin-bottom:6px"><b>scheme_color</b><span><span class="new">${it.scheme_color===null?"null":esc(it.scheme_color)}</span> <span class="src">${SRC[it.scheme_source]||esc(it.scheme_source)}</span></span></div>`}
+function qa(it){return it.qa.map((q,n)=>{const st=q.status.split(":")[0];let body;
+  if(q.answer===null)body=`<span class="skip">not generated</span> <span class="src">${esc(q.status)}</span>`;
+  else if(q.qid==="q6")body=`<q>${esc(q.answer)}</q> <span class="src ai">exact quote from description</span>`;
+  else{const d=q.dropped.length?` <s>${q.dropped.map(esc).join(", ")}</s>`:"";
+    body=`<span class="ans">${esc(q.answer)}</span>${d} `+(st==="fallback"?`<span class="src fb">fallback: no process label</span>`:`<span class="src">from ${esc(q.basis)}</span>`)}
+  const ch=q.choices&&q.answer!==null?`<details class="ch"><summary>${q.type==="single_choice"?"choose one of":"select all that apply from"} ${q.choices.length} candidates</summary><div>${q.choices.map(c=>`<span class="tag${q.correct.includes(c)?" ok":""}">${esc(c)}</span>`).join("")}</div></details>`:"";
+  return `<div class="q">${n+1}. ${q.question===null?"Geology question from the description":esc(q.question)}</div><div class="a">${body}</div>${ch}`}).join("")}
+const ORDER=["image_type","geology_terms","sol","lmst","acquisition_date","description","figure_text","model","annotated_at"];
+function vlm(v){const keys=[...ORDER.filter(k=>k in v),...Object.keys(v).filter(k=>!ORDER.includes(k))];
+ return `<div class="kv">`+keys.map(k=>{let x=v[k];
+  if(k==="geology_terms")x=x&&x.length?x.map(t=>`<span class="tag">${esc(t)}</span>`).join(""):'<span class="pill">none</span>';
+  else if(k==="description"||k==="figure_text")x=`<span class="desc">${esc(x)}</span>`;
+  else x=x===null?'<span class="pill">null</span>':esc(x);return `<b>${esc(k)}</b><span>${x}</span>`}).join("")+`</div>`}
+function show(){p=Math.max(0,Math.min(pages-1,p));const sl=D.items.slice(p*P,p*P+P);
+ document.getElementById("rows").innerHTML=sl.map((it,i)=>{const s=it.scraped;const brief=[s.spacecraft,(s.instrument||[]).join(", "),s.date].filter(Boolean).join(" · ");
+  return `<tr><td class="im"><a href="${it.img}" target="_blank"><img loading="lazy" src="${it.img}" alt="${esc(it.id)}"></a>
+   <div class="cap"><b>${p*P+i+1}. ${esc(it.id)}</b> — ${esc(s.title||"")}<br>${esc(brief)} · <a href="${esc(s.url)}" target="_blank">NASA page</a></div></td>
+   <td class="vlm">${scheme(it)}<details><summary>${esc(it.vlm.image_type)} · ${(it.vlm.geology_terms||[]).length} term(s)${it.vlm.sol!=null?" · sol "+esc(it.vlm.sol):""} — show labels</summary><div style="margin-top:8px">${vlm(it.vlm)}</div></details></td>
+   <td class="sc"><details><summary>show ${Object.keys(s).length} fields</summary><pre>${esc(JSON.stringify(s,null,1))}</pre></details></td>
+   <td class="qa"><details open><summary>${it.qa.filter(q=>q.answer!==null).length} of 6 questions</summary><div style="margin-top:6px">${qa(it)}</div></details></td></tr>`}).join("");
+ document.getElementById("pos").textContent=`page ${p+1} / ${pages}`;document.getElementById("prev").disabled=p===0;document.getElementById("next").disabled=p===pages-1;window.scrollTo(0,0)}
+document.getElementById("prev").onclick=()=>{p--;show()};document.getElementById("next").onclick=()=>{p++;show()};
+document.onkeydown=e=>{if(e.key==="ArrowRight"&&p<pages-1){p++;show()}if(e.key==="ArrowLeft"&&p>0){p--;show()}};
+document.getElementById("types").innerHTML=Object.entries(D.types).map(([k,v])=>`<div><b>${esc(k)}</b>: ${esc(v)}</div>`).join("");
+show();
+</script></body></html>

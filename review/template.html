@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>needs_review</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--line:#ddd;--acc:#0b57d0;--ok:#1b7f3b;--warn:#b26a00;--card:#f6f7f9}
+@media(prefers-color-scheme:dark){:root{--bg:#141517;--fg:#e8e8e8;--mut:#9a9a9a;--line:#333;--acc:#8ab4f8;--ok:#6fcf8e;--warn:#f0b35a;--card:#1e2022}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{font-size:15px}header .sp{flex:1}button,select,input[type=text]{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:16px;max-width:1500px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.media{background:#000;border-radius:8px;display:flex;align-items:center;justify-content:center;min-height:200px;max-height:72vh;overflow:hidden}
+.media img,.media video{max-width:100%;max-height:72vh;object-fit:contain}
+.frames{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.frames img{width:100%;border-radius:4px}
+.meta{color:var(--mut);font-size:13px}.meta span{margin-right:12px;white-space:nowrap}
+.desc{background:var(--card);border-radius:8px;padding:10px 12px;max-height:28vh;overflow:auto;white-space:pre-wrap;font-size:13px}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:12px}
+.box h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.conflict{display:flex;gap:16px;flex-wrap:wrap}.conflict div{flex:1;min-width:180px}.conflict code{font-size:13px}
+label.r{display:block;padding:4px 0}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:2px 10px;font-size:13px}
+.terms label{white-space:nowrap}.terms input{margin-right:4px}
+.st{font-weight:600}.st.ok{color:var(--ok)}.st.todo{color:var(--warn)}
+textarea{width:100%;font:inherit;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12px}
+</style></head><body>
+<header><b>needs_review</b> <span id="pos"></span> <span id="done" class="meta"></span>
+<select id="filter"><option value="all">all</option><option value="todo">undecided</option><option value="done">decided</option></select>
+<span class="sp"></span><span class="meta"><kbd>←</kbd>/<kbd>→</kbd> prev/next · <kbd>1</kbd> VLM right · <kbd>2</kbd> rule right · <kbd>3</kbd> other</span>
+<button id="prev">◀</button><button id="next">▶</button>
+<input type="file" id="imp" accept=".json" hidden><button id="impb" title="load a previously exported fixes file">Import</button>
+<button class="p" id="exp">Export fixes.json</button></header>
+<main>
+<section>
+ <div class="media" id="media"></div><div class="frames" id="frames"></div>
+ <p class="meta" id="meta"></p>
+ <div class="desc" id="desc"></div>
+</section>
+<section>
+ <h3 id="title" style="margin:0 0 4px"></h3><a id="url" target="_blank" class="meta"></a>
+ <div class="box"><h4>image_type conflict</h4><div class="conflict">
+  <div>VLM said<br><code id="vlm"></code></div><div>instrument rule allows<br><code id="rule"></code></div></div>
+  <div style="margin-top:8px">
+   <label class="r"><input type="radio" name="v" value="vlm"> <b>VLM label is right</b> (rule too narrow)</label>
+   <label class="r"><input type="radio" name="v" value="rule"> <b>Rule is right</b> → <select id="ruleSel"></select></label>
+   <label class="r"><input type="radio" name="v" value="other"> <b>Neither</b> → <select id="otherSel"></select></label>
+  </div><div class="meta" id="typedef"></div></div>
+ <div class="box"><h4>geology_terms (VLM's choice pre-checked; fix if wrong)</h4><div class="terms" id="terms"></div></div>
+ <div class="box"><h4>note</h4><textarea id="note" rows="2" placeholder="optional"></textarea>
+  <p class="meta" style="margin:8px 0 0">status: <span id="status" class="st"></span></p></div>
+</section></main>
+<script>
+const D=/*DATA*/;
+const KEY="needs_review_fixes_v1";let fixes={};try{fixes=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(fixes))}catch(e){}};
+const $=id=>document.getElementById(id);let i=0,view=D.rows;
+const typeOpts=sel=>{sel.innerHTML=Object.keys(D.types).map(t=>`<option value="${t}" title="${D.types[t]}">${t}</option>`).join("")};
+typeOpts($("otherSel"));
+$("terms").innerHTML=D.terms.map(t=>`<label><input type="checkbox" value="${t}">${t}</label>`).join("");
+function refilter(){const f=$("filter").value;view=D.rows.filter(r=>f=="all"||(f=="done")==!!fixes[r.record_id]?.verdict);i=Math.min(i,Math.max(0,view.length-1));show()}
+function show(){const r=view[i];if(!r){$("pos").textContent="(none)";return}
+ $("pos").textContent=`${i+1} / ${view.length}`;const n=D.rows.filter(x=>fixes[x.record_id]?.verdict).length;$("done").textContent=`${n} of ${D.rows.length} decided`;
+ $("media").innerHTML=!r.media?`<span style="color:#aaa">media not downloaded — open the NASA page</span>`:r.mime_type.startsWith("video/")?`<video src="${r.media}" controls muted></video>`:`<a href="${r.media}" target="_blank"><img src="${r.media}"></a>`;
+ $("frames").innerHTML=r.frames.map(f=>`<img src="${f}">`).join("");
+ $("title").textContent=`${r.record_id} — ${r.title||""}`;$("url").textContent=r.url;$("url").href=r.url;
+ $("meta").innerHTML=[["instrument",r.instrument],["spacecraft",r.spacecraft],["class",r.media_class+" / "+r.mime_type],["released",r.date],["sol",r.sol],["lmst",r.lmst],["acquired",r.acquisition_date],["figure",r.fig_label]].filter(x=>x[1]!=null&&x[1]!=="").map(x=>`<span><b>${x[0]}</b> ${Array.isArray(x[1])?x[1].join(", "):x[1]}</span>`).join("");
+ $("desc").textContent=(r.description||"(empty description)")+(r.figure_text?"\n\n[figure text] "+r.figure_text:"");
+ $("vlm").textContent=r.image_type;$("rule").textContent=(r.image_type_rule||[]).join(" | ");
+ $("ruleSel").innerHTML=(r.image_type_rule||[]).map(t=>`<option value="${t}" title="${D.types[t]}">${t}</option>`).join("");
+ const f=fixes[r.record_id]||{};document.querySelectorAll('input[name=v]').forEach(x=>x.checked=x.value===f.verdict);
+ if(f.verdict==="rule")$("ruleSel").value=f.image_type;if(f.verdict==="other")$("otherSel").value=f.image_type;
+ const terms=new Set(f.geology_terms||r.geology_terms||[]);document.querySelectorAll('#terms input').forEach(c=>c.checked=terms.has(c.value));
+ $("note").value=f.note||"";$("typedef").textContent="";setStatus()}
+function setStatus(){const f=fixes[view[i]?.record_id];const s=$("status");if(f?.verdict){s.textContent=`decided → image_type = ${f.image_type}`;s.className="st ok"}else{s.textContent="undecided";s.className="st todo"}}
+function commit(){const r=view[i];if(!r)return;const v=document.querySelector('input[name=v]:checked')?.value;const f=fixes[r.record_id]||{};
+ if(v){f.verdict=v;f.image_type=v==="vlm"?r.image_type:v==="rule"?$("ruleSel").value:$("otherSel").value;f.rule_allowed=r.image_type_rule;f.vlm_image_type=r.image_type}
+ f.geology_terms=[...document.querySelectorAll('#terms input:checked')].map(c=>c.value);f.vlm_geology_terms=r.geology_terms||[];f.note=$("note").value;f.media_class=r.media_class;
+ fixes[r.record_id]=f;save();$("typedef").textContent=f.image_type?D.types[f.image_type]:"";setStatus();$("done").textContent=`${D.rows.filter(x=>fixes[x.record_id]?.verdict).length} of ${D.rows.length} decided`}
+document.querySelectorAll('input[name=v]').forEach(x=>x.onchange=commit);["ruleSel","otherSel"].forEach(id=>$(id).onchange=()=>{document.querySelector(`input[name=v][value=${id==="ruleSel"?"rule":"other"}]`).checked=true;commit()});
+$("terms").onchange=commit;$("note").oninput=commit;$("filter").onchange=refilter;
+const go=d=>{i=Math.max(0,Math.min(view.length-1,i+d));show()};$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+document.onkeydown=e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);
+ if("123".includes(e.key)){document.querySelector(`input[name=v][value=${{1:"vlm",2:"rule",3:"other"}[e.key]}]`).checked=true;commit()}};
+$("exp").onclick=()=>{const out=Object.entries(fixes).map(([record_id,f])=>({record_id,...f}));const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"}));a.download="needs_review_fixes.json";a.click()};
+$("impb").onclick=()=>$("imp").click();$("imp").onchange=e=>{const fr=new FileReader();fr.onload=()=>{try{for(const f of JSON.parse(fr.result)){const {record_id,...rest}=f;fixes[record_id]=rest}save();show()}catch(err){alert("not a fixes file")}};fr.readAsText(e.target.files[0])};
+show();
+</script></body></html>
